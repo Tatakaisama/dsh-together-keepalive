@@ -1,0 +1,39 @@
+{
+  "name": "dsh-together-keepalive",
+  "version": "0.1.0",
+  "description": "Zero-patch companion plugin for dsh-harness-together: keeps external CLI processes (Antigravity agy, Codex, OpenCode, Cursor, Grok, Copilot) warm across turns via a protocol-aware virtual subprocess pool, supports hot-switching model/effort without restarts, and unifies idle TTL cleanup.",
+  "type": "module",
+  "license": "MIT",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "dsh-harness-together",
+    "keepalive",
+    "codex",
+    "antigravity",
+    "acp"
+  ],
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "lib/**/*.js",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

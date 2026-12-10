@@ -1,0 +1,33 @@
+# Default companion patch applied when dsh-together-keepalive is loaded as a DSH bundle.
+- insert:
+    - id: dsh-together-keepalive
+      name: dsh-together-keepalive
+      config:
+        # External CLI harnesses managed by the persistent process pool.
+        # (Claude Code & ZCode already persist natively in dsh-harness-together.)
+        enabledHarnesses:
+          - antigravity
+          - codex
+          - opencode
+          - cursor
+          - grok
+          - copilot
+        # Idle timeout before releasing a warm ACP CLI process (15 min; 0 = disable).
+        defaultIdleTtlMs: 900000
+        # Shorter idle timeout for Codex (5 min) to avoid holding the thread active-writer
+        # lock indefinitely if you switch over to Codex Desktop.
+        codexIdleTtlMs: 300000
+        # Unified idle cleanup for native persistent Claude Code sessions (15 min; 0 = native behavior).
+        # Never interrupts active turns or pending Claude background tasks.
+        claudeIdleTtlMs: 900000
+        # Global cap on concurrent pooled CLI processes (LRU-evicts oldest idle session).
+        maxPooledProcesses: 4
+        # Keep the warm CLI process alive when changing only model or reasoning effort within
+        # the same harness & mode (uses ACP session/set_config_option or Codex turn/start / thread/resume).
+        hotSwitchModel: true
+        # Rebuild the pooled process when the visible shared-tools.json tool list changes.
+        restartOnSharedToolsChange: true
+        # Cache `codex --version` probe results to skip spawning a version subprocess on every turn.
+        cacheCodexVersion: true
+        # Register the `/keepalive` slash command (`status` / `release`).
+        registerCommand: true
